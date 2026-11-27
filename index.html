@@ -106,15 +106,15 @@
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#10B981]/15 text-emerald-300 border border-[#10B981]/30">
                             <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
-                            %100 Yerel & Çevrimdışı
+                            Veriniz Sadece Sizde & Güvende
                         </span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            Ücretsiz Sürüm
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                            Lisans Talebi Sadece Uygulama/Program İçinden
                         </span>
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-                            Uygulama İçi Lisanslama
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                            Ücretli Sertifika Yok (Güvenli Kurulum)
                         </span>
                     </div>
 
@@ -123,7 +123,7 @@
                     </h1>
 
                     <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                        <strong class="text-white font-semibold">Kişisel Muhasebecim</strong>; gelir, gider, kasa ve bütçe takibini tek merkezden yöneten modern kişisel finans ve ön muhasebe yazılımıdır. Buluta veri göndermez; tüm kayıtlarınız yalnızca cihazınızda saklanır, lisans işlemleriniz ise doğrudan uygulama ve program içerisinden kolayca yönetilir.
+                        <strong class="text-white font-semibold">Kişisel Muhasebecim</strong>; gelir, gider, kasa ve bütçe takibini tek merkezden yöneten kişisel finans ve ön muhasebe çözümüdür. Bu web sayfasında lisans talebi veya form yoktur; lisans talepleri <strong>yalnızca Android uygulaması ve Masaüstü programı içinden</strong> yapılır. Buluta veri gönderilmez, veriniz yalnızca kendi cihazınızda güvenle saklanır.
                     </p>
 
                     <!-- Hızlı İndirme Aksiyon Butonları -->
@@ -151,11 +151,11 @@
                         </span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
-                            Lisans Talebi Uygulama İçinden
+                            Lisans Yalnızca Uygulama/Program İçinden
                         </span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
-                            İnternetsiz Tam Çalışma
+                            Sertifika Uyarısı Bilgilendirmeli
                         </span>
                     </div>
                 </div>
@@ -181,7 +181,7 @@
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-xs font-medium text-slate-400">Toplam Net Bakiye</span>
                                 <button type="button" id="toggle-preview-period" class="text-[11px] font-semibold text-[#10B981] hover:text-emerald-300 bg-[#10B981]/10 px-2.5 py-1 rounded-lg transition-colors">
-                                    Bu Ay ▾
+                                    Bu Ay • Tıkla Değiştir ▾
                                 </button>
                             </div>
                             <div id="preview-balance" class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-4">
@@ -216,8 +216,8 @@
                             <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-3 px-1">
                                 <span>Son İşlemler</span>
                                 <span class="text-[#10B981] flex items-center gap-1">
-                                    <i data-lucide="check-circle" class="w-3 h-3"></i>
-                                    Lisans Aktif
+                                    <i data-lucide="key-round" class="w-3 h-3"></i>
+                                    Lisans: Uygulama İçi
                                 </span>
                             </div>
                             <div class="space-y-2.5">
@@ -334,7 +334,7 @@
 
                         <div class="grid grid-cols-2 gap-2.5">
                             <button type="button"
-                                    onclick="copyToClipboard('Android İndirme Bağlantısı', 'https://drive.google.com/file/d/1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav/view?usp=drive_link')"
+                                    onclick="copyToClipboard('Android Doğrudan İndirme Bağlantısı', 'https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav')"
                                     class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-3 px-3 rounded-xl transition-colors">
                                 <i data-lucide="copy" class="w-4 h-4 text-[#0F172A]"></i>
                                 <span>Bağlantıyı Kopyala</span>
@@ -344,7 +344,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-3 px-3 rounded-xl transition-colors">
-                                <span>Drive'da Görüntüle</span>
+                                <span>Drive'da Aç</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
                             </a>
                         </div>
@@ -398,7 +398,7 @@
 
                         <div class="grid grid-cols-2 gap-2.5">
                             <button type="button"
-                                    onclick="copyToClipboard('Masaüstü İndirme Bağlantısı', 'https://drive.google.com/file/d/1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370/view?usp=sharing')"
+                                    onclick="copyToClipboard('Masaüstü Doğrudan İndirme Bağlantısı', 'https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370')"
                                     class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-3 px-3 rounded-xl transition-colors">
                                 <i data-lucide="copy" class="w-4 h-4 text-[#0F172A]"></i>
                                 <span>Bağlantıyı Kopyala</span>
@@ -408,7 +408,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-3 px-3 rounded-xl transition-colors">
-                                <span>Drive'da Görüntüle</span>
+                                <span>Drive'da Aç</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
                             </a>
                         </div>
@@ -428,14 +428,14 @@
                                 <i data-lucide="key-round" class="w-5 h-5 stroke-[2.2]"></i>
                             </div>
                             <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">
-                                Lisanslama Bilgisi
+                                Lisans Talebi Sadece İçeriden
                             </span>
                         </div>
                         <h3 class="font-display font-extrabold text-lg text-[#0F172A] mb-2">
-                            Lisans Talebi Uygulama ve Program İçinden Yapılır
+                            Bu Sayfada Lisans Talebi Yoktur; Sadece Uygulama ve Program İçinden Yapılır
                         </h3>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            Bu web sayfası üzerinden herhangi bir form doldurmanıza gerek yoktur. Uygulamada lisans sistemi mevcuttur; lisans talebi ve aktivasyon işlemleri doğrudan <strong>Android uygulaması ve Masaüstü programı içindeki Lisans menüsünden</strong> gerçekleştirilir.
+                            Web sayfası üzerinden lisans talebi gönderilmez veya form doldurulmaz. Tüm lisans talep ve aktivasyon adımları <strong>yalnızca Android uygulaması ve Masaüstü programı içindeki lisans ekranından</strong> yürütülür.
                         </p>
                     </div>
                 </div>
@@ -527,42 +527,42 @@
                     <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center mb-5">
                         <i data-lucide="shield-check" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Çevrimdışı Yerel Depolama</h3>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Uygulama & Program İçi Lisans</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        İnternet bağlantısı olmadan kesintisiz çalışır. Veritabanınız yalnızca kendi cihazınızda tutulur; üçüncü taraf sunuculara veri aktarılmaz.
+                        Bu web sayfasında lisans talebi yoktur; tüm lisans talebi ve aktivasyon işlemleri doğrudan mobil uygulama veya masaüstü program içinden gerçekleştirilir.
                     </p>
                 </div>
 
-                <!-- Kart 4: Çoklu Hesap & Nakit Yönetimi -->
+                <!-- Kart 4: Sertifika Uyarısı Rehberi -->
                 <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
-                        <i data-lucide="landmark" class="w-6 h-6"></i>
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Çoklu Hesap & Nakit Yönetimi</h3>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Sertifika Uyarısı Rehberi</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        Nakit cüzdanınızı, banka hesaplarınızı, kredi kartlarınızı ve birikim kasalarınızı ayrı ayrı tanımlayıp hesaplar arası transferleri kolayca yönetin.
+                        Ücretli dijital sertifika alınmamış olması nedeniyle çıkan Windows SmartScreen ve Android kurulum uyarılarını nasıl güvenle geçeceğinizi adım adım öğrenin.
                     </p>
                 </div>
 
-                <!-- Kart 5: Raporlama & Dışa Aktarım -->
+                <!-- Kart 5: Çevrimdışı & Yerel Veri -->
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Çevrimdışı & Yerel Veri</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Veriniz sadece sizde ve veriniz güvende. Hiçbir dış sunucuya veya bulut hizmetine veri aktarılmaz; kayıtlarınız yalnızca kendi cihazınızda saklanır.
+                    </p>
+                </div>
+
+                <!-- Kart 6: Hızlı & Sade Arayüz -->
                 <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-600 flex items-center justify-center mb-5">
-                        <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Raporlama & Dışa Aktarım</h3>
+                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Hızlı & Sade Arayüz</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        Dönemsel gelir-gider özetlerinizi ve hesap ekstrelerinizi tek tıkla Excel veya PDF formatında dışa aktararak arşivleyin ya da paylaşın.
-                    </p>
-                </div>
-
-                <!-- Kart 6: Uygulama İçi Kolay Lisans Yönetimi -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center mb-5">
-                        <i data-lucide="key-round" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Uygulama İçi Kolay Lisans Yönetimi</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Harici web formlarıyla uğraşmadan, doğrudan mobil uygulama veya masaüstü program içindeki lisans ekranından talebinizi iletip aktivasyon yapın.
+                        Kasa bakiyeleri, kategori dağılımları ve dönemsel özetleri karmaşık menüler olmadan tek bakışta görüntüleyip kolayca yönetin.
                     </p>
                 </div>
             </div>
@@ -628,9 +628,9 @@
 
                 <div class="bg-emerald-50/75 rounded-2xl p-6 border border-emerald-200 shadow-2xs">
                     <div class="w-9 h-9 rounded-full bg-[#10B981] text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Uygulama İçinden Lisanslayın</h3>
+                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Lisans Talebini Uygulama İçinden Yapın</h3>
                     <p class="text-slate-700 text-sm leading-relaxed">
-                        Uygulamayı açtıktan sonra içeride yer alan <strong>Lisans / Aktivasyon</strong> bölümünden lisans talebinizi oluşturun veya anahtarınızı girin. Tüm verileriniz yalnızca cihazınızda saklanır.
+                        Web sayfasında lisans talebi yoktur. Uygulamayı açtıktan sonra <strong>yalnızca uygulama içindeki lisans bölümünden</strong> lisans talebinizi iletin. Verileriniz yalnızca cihazınızda saklanır.
                     </p>
                 </div>
             </div>
@@ -655,9 +655,9 @@
 
                 <div class="bg-emerald-50/75 rounded-2xl p-6 border border-emerald-200 shadow-2xs">
                     <div class="w-9 h-9 rounded-full bg-[#10B981] text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Program İçinden Lisanslayın</h3>
+                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Lisans Talebini Program İçinden Yapın</h3>
                     <p class="text-slate-700 text-sm leading-relaxed">
-                        Program açıldığında menüdeki <strong>Lisans İşlemleri</strong> sekmesinden lisans talebinizi gönderin veya aktivasyonunuzu yapın. Verileriniz buluta gönderilmeden bilgisayarınızda güvende tutulur.
+                        Web sitesi üzerinden lisans başvurusu yapılmaz. Programı açtıktan sonra <strong>yalnızca program içindeki lisans menüsünden</strong> lisans talebinizi gönderin. Tüm kayıtlarınız bilgisayarınızda güvende tutulur.
                     </p>
                 </div>
             </div>
@@ -680,11 +680,11 @@
                 <!-- Soru 1: Lisans nasıl alınır? -->
                 <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
                     <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="true">
-                        <span>Lisans nasıl alınır?</span>
+                        <span>Bu sayfada neden lisans talep formu yok, lisans nasıl talep edilir?</span>
                         <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#10B981] rotate-180 transition-transform duration-200 shrink-0 ml-4"></i>
                     </button>
                     <div class="faq-panel px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Web sitesi üzerinden herhangi bir lisans formu doldurmanıza gerek yoktur. Lisans talebi ve aktivasyon işlemleri doğrudan <strong>Android uygulaması ve Masaüstü programı içindeki Lisans menüsünden</strong> kolayca gerçekleştirilmektedir.
+                        Bu web sayfasında lisans talebi bulunmamaktadır; lisans talepleri <strong>yalnızca Android uygulaması ve Masaüstü programı içinden</strong> yapılır. İndirdiğiniz uygulamayı veya masaüstü programını açıp içerideki lisans bölümünden talebinizi oluşturabilirsiniz.
                     </div>
                 </div>
 
@@ -724,11 +724,11 @@
                 <!-- Soru 5: Android ve Masaüstü sürümleri ücretsiz mi? -->
                 <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
                     <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="false">
-                        <span>Android ve Masaüstü sürümleri ücretsiz mi?</span>
+                        <span>Android ve Masaüstü kurulum dosyalarını nasıl indirebilir ve paylaşabilirim?</span>
                         <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4"></i>
                     </button>
                     <div class="faq-panel hidden px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Evet, hem Android hem de Masaüstü (Windows) sürümlerini indirmek ve kurmak tamamen ücretsizdir. İndirme sonrasında lisans talebi ve aktivasyon adımlarını doğrudan uygulama veya masaüstü programı içerisinden yönetebilirsiniz.
+                        İndir bölümündeki <strong>"Android İçin Doğrudan İndir"</strong> veya <strong>"Masaüstü İçin Doğrudan İndir"</strong> butonlarıyla kurulum paketlerini doğrudan indirebilir, <strong>"Bağlantıyı Kopyala"</strong> ile doğrudan indirme linkini kopyalayabilir veya <strong>"Drive'da Aç"</strong> ile Google Drive sayfasını görüntüleyebilirsiniz.
                     </div>
                 </div>
             </div>
@@ -865,7 +865,7 @@
             event.preventDefault();
             showToast(
                 `${platformName} İndiriliyor`,
-                'İndirme başlatıldı. Google Drive virüs taraması ekranı çıkarsa "Yine de indir" butonuna tıklayın.',
+                'İndirme başlatıldı. Google Drive virüs taraması / büyük dosya uyarısı çıkarsa "Yine de indir" (Download anyway) butonuna tıklayın.',
                 'download'
             );
             window.location.href = url;
