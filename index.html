@@ -1,965 +1,379 @@
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kişisel Muhasebecim — Resmi İndirme ve Bilgi Sayfası</title>
-    <meta name="description" content="Gelir, gider, kasa ve bütçe takibini tek yerden yöneten kişisel finans ve ön muhasebe uygulaması. Android ve Windows için doğrudan indirin.">
-
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Tailwind Yapılandırması -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0F172A',
-                            darker: '#090E1A',
-                            emerald: '#10B981',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
-                        'card': '0 20px 40px -15px rgba(15, 23, 42, 0.1)',
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koderra Yazılım ve Bilişim Hizmetleri | Modern Yazılım Çözümleri</title>
+  <meta name="description" content="Koderra Yazılım ve Bilişim Hizmetleri - Masaüstü, mobil, web yazılım geliştirme ve Kişisel Muhasebecim finans takip uygulaması." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
             }
+          }
         }
-    </script>
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-grid {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.08);
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item.active .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-[#10B981] selection:text-white">
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
 
-    <!-- 1. Sabit (Sticky) Üst Navigasyon Çubuğu -->
-    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800/80 text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Marka Logosu -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#10B981] to-emerald-600 text-[#0F172A] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                    <i data-lucide="wallet" class="w-5 h-5 stroke-[2.4]"></i>
+  <!-- Üst Menü (Header) -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- LOGO BAŞLANGIÇ: index.html ile aynı klasöre logo.png dosyanızı yükleyin -->
+        <img src="logo.png" alt="Koderra Yazılım ve Bilişim Hizmetleri" class="h-10 w-auto max-w-[180px] object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+        <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-900 items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <span class="font-extrabold text-lg tracking-tight">K</span>
+        </div>
+        <!-- LOGO BİTİŞ -->
+        <div class="leading-tight">
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 block">KODERRA</span>
+          <span class="text-[11px] font-semibold text-slate-500 tracking-wide block">Yazılım ve Bilişim Hizmetleri</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#hizmetler" class="hover:text-indigo-600 transition-colors">Hizmetlerimiz</a>
+        <a href="#urunler" class="hover:text-indigo-600 transition-colors">Ürünlerimiz</a>
+        <a href="#kurulum" class="hover:text-indigo-600 transition-colors">Kurulum &amp; Güvenlik</a>
+        <a href="#sss" class="hover:text-indigo-600 transition-colors">SSS</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#urunler" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm">
+          <span>Yazılımlarımız</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kurumsal Hero Bölümü -->
+  <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden hero-grid border-b border-slate-200/70">
+    <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-slate-50/90 to-slate-50 pointer-events-none"></div>
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-indigo-500/10 blur-3xl rounded-full pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-semibold mb-6 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+          <span>Koderra Yazılım ve Bilişim Hizmetleri</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-6">
+          İşinizi ve Hayatınızı Kolaylaştıran <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">Akıllı Yazılım Çözümleri</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-9">
+          Koderra Yazılım ve Bilişim Hizmetleri olarak; veri gizliliğini merkeze alan, hızlı, sade ve güvenilir masaüstü, mobil ve web yazılımları geliştiriyoruz.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#urunler" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-indigo-600/20 transition-all">
+            <span>Kişisel Muhasebecim'i İndir</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </a>
+          <a href="#hizmetler" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold px-6 py-3.5 rounded-xl transition-all">
+            <span>Hizmetlerimizi İncele</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kurumsal Değer Önerileri -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Yerel Veri Gizliliği</p>
+            <p class="text-xs text-slate-500">Verileriniz buluta değil cihazınıza kaydedilir</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Çoklu Platform</p>
+            <p class="text-xs text-slate-500">Windows masaüstü ve Android uyumlu</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Yüksek Performans</p>
+            <p class="text-xs text-slate-500">İnternetsiz dahi anında açılan sade arayüz</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hizmetlerimiz Bölümü -->
+  <section id="hizmetler" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Faaliyet Alanlarımız</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">Hizmetlerimiz &amp; Bilişim Çözümlerimiz</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2.5">
+          Bireysel kullanıcılar ve işletmeler için modern, ölçeklenebilir ve bakımı kolay yazılım ürünleri inşa ediyoruz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Masaüstü Yazılımlar</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Windows ortamında yüksek hızla çalışan, çevrimdışı veri tabanı destekli ticari ve kişisel yönetim programları.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Mobil Uygulamalar</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Android cihazlar için kullanıcı dostu arayüzlere sahip, düşük pil tüketimli pratik mobil uygulamalar.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Web &amp; Kurumsal Çözümler</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Modern web arayüzleri, kurumsal tanıtım siteleri ve ihtiyaca özel dijital iş akışı otomasyonları.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Bilişim Danışmanlığı</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Yazılım mimarisi, veri güvenliği, lisanslama altyapısı ve dijital dönüşüm süreçlerinde teknik rehberlik.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürünlerimiz: Kişisel Muhasebecim -->
+  <section id="urunler" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-2">
+            <span>ÖNE ÇIKAN YAZILIMIMIZ</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kişisel Muhasebecim</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">
+            Gelir, gider, borç-alacak ve birikimlerinizi internet bağlantısına ihtiyaç duymadan kendi cihazınızda güvenle yönetmenizi sağlayan kişisel finans yazılımımız.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3.5 py-2 rounded-xl self-start md:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Güncel Sürümler Yayında</span>
+        </div>
+      </div>
+
+      <!-- Ürün Öne Çıkan Özellikler + Önizleme -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <h3 class="text-xl font-bold text-slate-900">Neden Kişisel Muhasebecim?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Karmaşık muhasebe terimleriyle uğraşmadan günlük nakit akışınızı kontrol altında tutun. Koderra mühendisliğiyle geliştirilen yazılımımız; tüm finansal kayıtlarınızı yalnızca telefonunuzda veya bilgisayarınızda saklar.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm text-slate-700 font-medium">Gelir &amp; Gider Kategori Takibi</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm text-slate-700 font-medium">Borç, Alacak ve Taksit Planlama</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm text-slate-700 font-medium">Aylık &amp; Yıllık Özet Raporlar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm text-slate-700 font-medium">Cihaz İçi Yedekleme &amp; Dışa Aktarım</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etkileşimli Özet Kartı -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-800">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold text-slate-400">Kişisel Muhasebecim • Önizleme</span>
+                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-semibold">Çevrimdışı Güvenli</span>
+              </div>
+              <div class="mb-4">
+                <p class="text-xs text-slate-400">Net Güncel Bakiye</p>
+                <p id="previewBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">₺42.850,00</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-slate-800/80 rounded-xl p-3">
+                  <p class="text-[11px] text-slate-400">Aylık Gelir</p>
+                  <p class="text-sm font-bold text-emerald-400 mt-0.5">+₺65.000,00</p>
+                </div>
+                <div class="bg-slate-800/80 rounded-xl p-3">
+                  <p class="text-[11px] text-slate-400">Aylık Gider</p>
+                  <p class="text-sm font-bold text-rose-400 mt-0.5">-₺22.150,00</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs text-slate-400">
+                <span>Sunucu Bağlantısı: <strong class="text-slate-200">Kapalı (Yerel)</strong></span>
+                <button type="button" onclick="togglePreviewCurrency()" class="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
+                  Para Birimi Değiştir ↻
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- İndirme Kartları (Android & Masaüstü) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Android İndirme Kartı -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.523 15.3414C16.968 15.3414 16.517 14.8904 16.517 14.3354C16.517 13.7804 16.968 13.3294 17.523 13.3294C18.078 13.3294 18.529 13.7804 18.529 14.3354C18.529 14.8904 18.078 15.3414 17.523 15.3414ZM6.477 15.3414C5.922 15.3414 5.471 14.8904 5.471 14.3354C5.471 13.7804 5.922 13.3294 6.477 13.3294C7.032 13.3294 7.483 13.7804 7.483 14.3354C7.483 14.8904 7.032 15.3414 6.477 15.3414ZM17.882 9.2934L19.893 5.8104C20.005 5.6164 19.939 5.3684 19.745 5.2564C19.551 5.1444 19.303 5.2104 19.191 5.4044L17.155 8.9304C15.639 8.2394 13.881 7.8524 12 7.8524C10.119 7.8524 8.361 8.2394 6.845 8.9304L4.809 5.4044C4.697 5.2104 4.449 5.1444 4.255 5.2564C4.061 5.3684 3.995 5.6164 4.107 5.8104L6.118 9.2934C2.695 11.1554 0.371 14.6644 0 18.7794H24C23.629 14.6644 21.305 11.1554 17.882 9.2934Z"/>
+                  </svg>
                 </div>
                 <div>
-                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
-                        Kişisel Muhasebecim
-                    </span>
-                    <span class="text-[11px] font-medium text-[#10B981] tracking-wide">
-                        Yerel Finans & Ön Muhasebe
-                    </span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Mobil Sürüm</span>
+                  <h3 class="text-xl font-extrabold text-slate-900">Android Uygulaması (APK)</h3>
                 </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Android 8.0+</span>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Akıllı telefon ve tabletlerinizde her an yanınızda. Gelir ve giderlerinizi anında kaydedin, cihazınızda çevrimdışı takip edin.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <a
+              href="https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="triggerDownloadToast('Android (APK)')"
+              class="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-md shadow-emerald-600/20 transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Android İçin Doğrudan İndir</span>
             </a>
 
-            <!-- Masaüstü Menü Bağlantıları -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#indir" class="hover:text-[#10B981] transition-colors">İndir</a>
-                <a href="#ozellikler" class="hover:text-[#10B981] transition-colors">Özellikler</a>
-                <a href="#kurulum" class="hover:text-[#10B981] transition-colors">Kurulum</a>
-                <a href="#sss" class="hover:text-[#10B981] transition-colors">SSS</a>
-            </nav>
-
-            <!-- Hızlı İndir Butonu & Mobil Menü Tetikleyici -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="#indir" class="inline-flex items-center gap-2 bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md transition-all">
-                    <i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i>
-                    <span>Hemen İndir</span>
-                </a>
-                <button type="button" id="mobile-menu-btn" aria-label="Menüyü Aç" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobil Açılır Menü -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#090E1A] border-t border-slate-800 px-4 py-4 space-y-2">
-            <a href="#indir" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#10B981]">İndir</a>
-            <a href="#ozellikler" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#10B981]">Özellikler</a>
-            <a href="#kurulum" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#10B981]">Kurulum</a>
-            <a href="#sss" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#10B981]">SSS</a>
-        </div>
-    </header>
-
-    <!-- 2. Hero Bölümü -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0F172A] to-slate-950 text-white pt-12 pb-20 sm:pt-16 sm:pb-24">
-        <!-- Arka Plan Dekoratif Işıklar -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-[#10B981]/10 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Sol Kolon: Başlık, Rozetler ve Hızlı Aksiyonlar -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <!-- Güven ve Özellik Rozetleri -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#10B981]/15 text-emerald-300 border border-[#10B981]/30">
-                            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
-                            Veriniz Sadece Sizde & Güvende
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-                            Lisans Talebi Sadece Uygulama/Program İçinden
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
-                            Ücretli Sertifika Yok (Güvenli Kurulum)
-                        </span>
-                    </div>
-
-                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.15] tracking-tight text-white mb-5">
-                        Gelir, Gider ve Bütçenizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] to-teal-300">Tam Gizlilikle</span> Yönetin.
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                        <strong class="text-white font-semibold">Kişisel Muhasebecim</strong>; gelir, gider, kasa ve bütçe takibini tek merkezden yöneten kişisel finans ve ön muhasebe çözümüdür. Bu web sayfasında lisans talebi veya form yoktur; lisans talepleri <strong>yalnızca Android uygulaması ve Masaüstü programı içinden</strong> yapılır. Buluta veri gönderilmez, veriniz yalnızca kendi cihazınızda güvenle saklanır.
-                    </p>
-
-                    <!-- Hızlı İndirme Aksiyon Butonları -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-7">
-                        <a href="https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav"
-                           onclick="handleDirectDownload(event, 'Android Sürümü (APK)', 'https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav')"
-                           class="inline-flex items-center justify-center gap-3 bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
-                            <i data-lucide="smartphone" class="w-5 h-5 stroke-[2.3]"></i>
-                            <span>Android İçin İndir</span>
-                        </a>
-
-                        <a href="https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370"
-                           onclick="handleDirectDownload(event, 'Masaüstü Sürümü (Windows)', 'https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370')"
-                           class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display font-bold text-sm sm:text-base px-6 py-4 rounded-2xl transition-all cursor-pointer">
-                            <i data-lucide="monitor" class="w-5 h-5 text-[#10B981] stroke-[2.3]"></i>
-                            <span>Windows İçin İndir</span>
-                        </a>
-                    </div>
-
-                    <!-- Kısa Güvence Notları -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-400">
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
-                            Veriniz Sadece Sizde & Güvende
-                        </span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
-                            Lisans Yalnızca Uygulama/Program İçinden
-                        </span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
-                            Sertifika Uyarısı Bilgilendirmeli
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Sağ Kolon: Etkileşimli Uygulama Arayüzü Önizleme Kartı -->
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-900/95 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm max-w-md mx-auto">
-                        <!-- Üst Pencere Çubuğu -->
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-[#10B981]/80"></span>
-                            </div>
-                            <span class="text-[11px] font-medium text-slate-300 bg-slate-800 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
-                                <i data-lucide="lock" class="w-3 h-3 text-[#10B981]"></i>
-                                Kişisel Muhasebecim • Yerel
-                            </span>
-                        </div>
-
-                        <!-- Toplam Bakiye Kartı -->
-                        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/70 rounded-2xl p-5 mb-4">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-xs font-medium text-slate-400">Toplam Net Bakiye</span>
-                                <button type="button" id="toggle-preview-period" class="text-[11px] font-semibold text-[#10B981] hover:text-emerald-300 bg-[#10B981]/10 px-2.5 py-1 rounded-lg transition-colors">
-                                    Bu Ay • Tıkla Değiştir ▾
-                                </button>
-                            </div>
-                            <div id="preview-balance" class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-4">
-                                ₺54.850,00
-                            </div>
-
-                            <!-- Gelir & Gider Özeti -->
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-[#10B981]/10 border border-[#10B981]/25 rounded-xl p-3">
-                                    <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 mb-1">
-                                        <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
-                                        <span>Toplam Gelir</span>
-                                    </div>
-                                    <div id="preview-income" class="font-display font-bold text-sm sm:text-base text-[#10B981]">
-                                        +₺72.400,00
-                                    </div>
-                                </div>
-                                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl p-3">
-                                    <div class="flex items-center gap-1.5 text-[11px] font-medium text-rose-300 mb-1">
-                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                                        <span>Toplam Gider</span>
-                                    </div>
-                                    <div id="preview-expense" class="font-display font-bold text-sm sm:text-base text-rose-400">
-                                        -₺17.550,00
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Son İşlemler Listesi -->
-                        <div>
-                            <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-3 px-1">
-                                <span>Son İşlemler</span>
-                                <span class="text-[#10B981] flex items-center gap-1">
-                                    <i data-lucide="key-round" class="w-3 h-3"></i>
-                                    Lisans: Uygulama İçi
-                                </span>
-                            </div>
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between bg-slate-800/70 border border-slate-700/50 rounded-xl px-3.5 py-2.5">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-[#10B981]/15 text-[#10B981] flex items-center justify-center">
-                                            <i data-lucide="briefcase" class="w-4 h-4"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-xs font-semibold text-white">Hizmet & Danışmanlık Tahsilatı</div>
-                                            <div class="text-[11px] text-slate-400">Banka Hesabı • Bugün</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-bold text-[#10B981]">+₺14.500</span>
-                                </div>
-
-                                <div class="flex items-center justify-between bg-slate-800/70 border border-slate-700/50 rounded-xl px-3.5 py-2.5">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
-                                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-xs font-semibold text-white">Market & Mutfak Harcaması</div>
-                                            <div class="text-[11px] text-slate-400">Nakit Kasa • Dün</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-bold text-rose-400">-₺2.150</span>
-                                </div>
-
-                                <div class="flex items-center justify-between bg-slate-800/70 border border-slate-700/50 rounded-xl px-3.5 py-2.5">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center">
-                                            <i data-lucide="receipt" class="w-4 h-4"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-xs font-semibold text-white">Fatura & Sabit Gider Ödemesi</div>
-                                            <div class="text-[11px] text-slate-400">Otomatik Bütçe • 2 gün önce</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-bold text-rose-400">-₺1.120</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Doğrudan İndirme Bölümü (#indir) & 4. Üç Sütunlu Bilgilendirme Kartları -->
-    <section id="indir" class="py-16 sm:py-20 bg-slate-50 relative">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/80 px-3.5 py-1.5 rounded-full">
-                    <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
-                    Doğrudan İndirme Merkezi
-                </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] mt-4 mb-3">
-                    Platformunuzu Seçin ve İndirin
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Android cihazınız veya Windows bilgisayarınız için kurulum dosyasını doğrudan indirin. Web üzerinden kayıt veya form doldurmanız gerekmez.
-                </p>
-            </div>
-
-            <!-- Yan Yana Platform İndirme Kartları -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
-                
-                <!-- Kart 1: Android Kartı (APK) -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-card flex flex-col justify-between hover:border-[#10B981]/70 transition-colors">
-                    <div>
-                        <div class="flex items-start justify-between gap-4 mb-6">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-14 h-14 rounded-2xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center shrink-0">
-                                    <i data-lucide="smartphone" class="w-7 h-7 stroke-[2.2]"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Mobil Uygulama</span>
-                                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#0F172A]">Android Sürümü</h3>
-                                </div>
-                            </div>
-                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">APK Kurulum</span>
-                        </div>
-
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Telefon ve tabletlerinizde her an yanınızda. Hızlı gelir-gider kaydı, kategori analizleri ve çevrimdışı yerel yedekleme özellikleriyle bütçenizi kontrol edin.
-                        </p>
-
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-7 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>Android 8.0 ve üzeri tüm cihazlarla uyumlu</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>İnternet bağlantısı olmadan tam çalışma</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>Lisans talebi ve aktivasyonu uygulama içinden</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Android İndirme Butonları -->
-                    <div class="space-y-3">
-                        <a href="https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav"
-                           onclick="handleDirectDownload(event, 'Android Sürümü (APK)', 'https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav')"
-                           class="w-full flex items-center justify-center gap-2.5 bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-display font-extrabold text-base py-4 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer">
-                            <i data-lucide="download" class="w-5 h-5 stroke-[2.4]"></i>
-                            <span>Android İçin Doğrudan İndir</span>
-                        </a>
-
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button"
-                                    onclick="copyToClipboard('Android Doğrudan İndirme Bağlantısı', 'https://drive.google.com/uc?export=download&id=1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav')"
-                                    class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-3 px-3 rounded-xl transition-colors">
-                                <i data-lucide="copy" class="w-4 h-4 text-[#0F172A]"></i>
-                                <span>Bağlantıyı Kopyala</span>
-                            </button>
-
-                            <a href="https://drive.google.com/file/d/1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav/view?usp=drive_link"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-3 px-3 rounded-xl transition-colors">
-                                <span>Drive'da Aç</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kart 2: Masaüstü Kartı (Windows) -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-card flex flex-col justify-between hover:border-[#0F172A]/40 transition-colors">
-                    <div>
-                        <div class="flex items-start justify-between gap-4 mb-6">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-14 h-14 rounded-2xl bg-[#0F172A] text-[#10B981] flex items-center justify-center shrink-0">
-                                    <i data-lucide="monitor" class="w-7 h-7 stroke-[2.2]"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Bilgisayar Programı</span>
-                                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#0F172A]">Masaüstü (Windows)</h3>
-                                </div>
-                            </div>
-                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">Windows 10/11</span>
-                        </div>
-
-                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                            Geniş ekranda detaylı ön muhasebe, çoklu kasa yönetimi, kapsamlı finansal raporlama ve Excel/PDF dışa aktarım imkanlarıyla tam hakimiyet sağlayın.
-                        </p>
-
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-7 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>Windows 10 ve Windows 11 (64-bit) uyumlu</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>Excel ve PDF formatında tek tıkla raporlama</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <i data-lucide="check" class="w-4 h-4 text-[#10B981] shrink-0"></i>
-                                <span>Lisans talebi ve yönetimi program içinden</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Masaüstü İndirme Butonları -->
-                    <div class="space-y-3">
-                        <a href="https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370"
-                           onclick="handleDirectDownload(event, 'Masaüstü Sürümü (Windows)', 'https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370')"
-                           class="w-full flex items-center justify-center gap-2.5 bg-[#0F172A] hover:bg-slate-800 text-white font-display font-extrabold text-base py-4 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer">
-                            <i data-lucide="download" class="w-5 h-5 text-[#10B981] stroke-[2.4]"></i>
-                            <span>Masaüstü İçin Doğrudan İndir</span>
-                        </a>
-
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button"
-                                    onclick="copyToClipboard('Masaüstü Doğrudan İndirme Bağlantısı', 'https://drive.google.com/uc?export=download&id=1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370')"
-                                    class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-3 px-3 rounded-xl transition-colors">
-                                <i data-lucide="copy" class="w-4 h-4 text-[#0F172A]"></i>
-                                <span>Bağlantıyı Kopyala</span>
-                            </button>
-
-                            <a href="https://drive.google.com/file/d/1I5RSCFpK7OMzPTF3PVqxxvfc5SR2B370/view?usp=sharing"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-3 px-3 rounded-xl transition-colors">
-                                <span>Drive'da Aç</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- 4. Üç Sütunlu Bilgilendirme Kartları -->
-            <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
-                <!-- Kutu 1: Lisanslama Bilgisi -->
-                <div class="bg-white rounded-3xl p-6 border border-sky-200/90 shadow-soft flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-3.5">
-                            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center shrink-0">
-                                <i data-lucide="key-round" class="w-5 h-5 stroke-[2.2]"></i>
-                            </div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">
-                                Lisans Talebi Sadece İçeriden
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-lg text-[#0F172A] mb-2">
-                            Bu Sayfada Lisans Talebi Yoktur; Sadece Uygulama ve Program İçinden Yapılır
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Web sayfası üzerinden lisans talebi gönderilmez veya form doldurulmaz. Tüm lisans talep ve aktivasyon adımları <strong>yalnızca Android uygulaması ve Masaüstü programı içindeki lisans ekranından</strong> yürütülür.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Kutu 2: Sertifika & Güvenlik Uyarısı -->
-                <div class="bg-white rounded-3xl p-6 border border-amber-200/90 shadow-soft flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-3.5">
-                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
-                                <i data-lucide="shield-alert" class="w-5 h-5 stroke-[2.2]"></i>
-                            </div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg">
-                                Sertifika & Güvenlik Uyarısı
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-lg text-[#0F172A] mb-2">
-                            Uyarılar Sertifika Alınmamış Olmasından Kaynaklanır
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Windows SmartScreen veya Android kurulum ekranında çıkan güvenlik uyarıları yalnızca <strong>ücretli dijital kod imzalama sertifikası alınmamış olmasından</strong> kaynaklanmaktadır. Yazılım tamamen temiz ve güvenlidir; uyarıyı onaylayarak kurabilirsiniz.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Kutu 3: Veriniz Sadece Sizde ve Güvende -->
-                <div class="bg-emerald-50/85 rounded-3xl p-6 border border-emerald-200 shadow-soft flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-3.5">
-                            <div class="w-11 h-11 rounded-2xl bg-[#10B981] text-[#0F172A] flex items-center justify-center shrink-0">
-                                <i data-lucide="lock" class="w-5 h-5 stroke-[2.3]"></i>
-                            </div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-200/70 px-2.5 py-1 rounded-lg">
-                                %100 Yerel Gizlilik
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-lg text-[#0F172A] mb-2">
-                            Veriniz Sadece Sizde ve Veriniz Güvende
-                        </h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            Uygulama hiçbir dış sunucuya veya bulut sistemine veri göndermez. Tüm gelir-gider, kasa ve bütçe kayıtlarınız <strong>yalnızca kendi cihazınızda</strong> yerel olarak güvenle saklanır.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. Özellikler Bölümü (#ozellikler) -->
-    <section id="ozellikler" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#0F172A] bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full">
-                    Temel Özellikler
-                </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] mt-4 mb-3">
-                    Finansal Kontrol İçin İhtiyacınız Olan Her Şey
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Hem mobil cihazınızda hem de bilgisayarınızda hızlı, sade ve tamamen kontrolünüz altında çalışan ön muhasebe deneyimi.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Kart 1: Gelir & Gider Takibi -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center mb-5">
-                        <i data-lucide="arrow-left-right" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Gelir & Gider Takibi</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Tüm tahsilatlarınızı, düzenli gelirlerinizi ve günlük harcamalarınızı tarih, açıklama ve ödeme yöntemi detaylarıyla saniyeler içinde kaydedin.
-                    </p>
-                </div>
-
-                <!-- Kart 2: Kategori & Bütçe Analizi -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 flex items-center justify-center mb-5">
-                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Kategori & Bütçe Analizi</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Harcama kalemlerinizi özelleştirilebilir kategorilere ayırın, aylık bütçe limitleri belirleyin ve tasarruf hedeflerinizi görsel grafiklerle takip edin.
-                    </p>
-                </div>
-
-                <!-- Kart 3: Çevrimdışı Yerel Depolama -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center mb-5">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Uygulama & Program İçi Lisans</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Bu web sayfasında lisans talebi yoktur; tüm lisans talebi ve aktivasyon işlemleri doğrudan mobil uygulama veya masaüstü program içinden gerçekleştirilir.
-                    </p>
-                </div>
-
-                <!-- Kart 4: Sertifika Uyarısı Rehberi -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mb-5">
-                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Sertifika Uyarısı Rehberi</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Ücretli dijital sertifika alınmamış olması nedeniyle çıkan Windows SmartScreen ve Android kurulum uyarılarını nasıl güvenle geçeceğinizi adım adım öğrenin.
-                    </p>
-                </div>
-
-                <!-- Kart 5: Çevrimdışı & Yerel Veri -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center mb-5">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Çevrimdışı & Yerel Veri</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Veriniz sadece sizde ve veriniz güvende. Hiçbir dış sunucuya veya bulut hizmetine veri aktarılmaz; kayıtlarınız yalnızca kendi cihazınızda saklanır.
-                    </p>
-                </div>
-
-                <!-- Kart 6: Hızlı & Sade Arayüz -->
-                <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-600 flex items-center justify-center mb-5">
-                        <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Hızlı & Sade Arayüz</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Kasa bakiyeleri, kategori dağılımları ve dönemsel özetleri karmaşık menüler olmadan tek bakışta görüntüleyip kolayca yönetin.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Sekmeli Kurulum Rehberi (#kurulum) -->
-    <section id="kurulum" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/80 px-3.5 py-1.5 rounded-full">
-                    Adım Adım Kurulum
-                </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] mt-4 mb-3">
-                    Kurulum ve Aktivasyon Rehberi
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Cihazınızı seçerek kurulum, sertifika uyarısını onaylama ve uygulama içi lisans adımlarını inceleyin.
-                </p>
-            </div>
-
-            <!-- Sekme Butonları -->
-            <div class="flex justify-center mb-8">
-                <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs" role="tablist">
-                    <button type="button"
-                            id="tab-btn-android"
-                            onclick="switchInstallTab('android')"
-                            role="tab"
-                            aria-selected="true"
-                            class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm bg-[#10B981] text-[#0F172A] shadow-xs transition-all">
-                        <i data-lucide="smartphone" class="w-4 h-4"></i>
-                        <span>Android (APK) Kurulumu</span>
-                    </button>
-                    <button type="button"
-                            id="tab-btn-desktop"
-                            onclick="switchInstallTab('desktop')"
-                            role="tab"
-                            aria-selected="false"
-                            class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm text-slate-600 hover:text-[#0F172A] transition-all">
-                        <i data-lucide="monitor" class="w-4 h-4"></i>
-                        <span>Masaüstü (Windows) Kurulumu</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Sekme 1: Android (APK) Kurulum İçeriği -->
-            <div id="tab-panel-android" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-[#10B981] text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">1</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">APK Dosyasını İndirin</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        <strong>"Android İçin Doğrudan İndir"</strong> butonuna dokunun. Google Drive virüs taraması ekranı çıkarsa <em>"Yine de indir"</em> seçeneğine dokunarak APK dosyasını cihazınıza indirin.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-6 border border-amber-200/90 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-amber-500 text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">2</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Sertifika Uyarısını Onaylayın</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Dijital sertifika alınmadığı için Android güvenlik uyarısı verebilir. Açılan pencerede <strong>Ayarlar &gt; Bu Kaynağa İzin Ver</strong> seçeneğini etkinleştirip <strong>"Yine de yükle"</strong> adımıyla kurulumu tamamlayın.
-                    </p>
-                </div>
-
-                <div class="bg-emerald-50/75 rounded-2xl p-6 border border-emerald-200 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-[#10B981] text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Lisans Talebini Uygulama İçinden Yapın</h3>
-                    <p class="text-slate-700 text-sm leading-relaxed">
-                        Web sayfasında lisans talebi yoktur. Uygulamayı açtıktan sonra <strong>yalnızca uygulama içindeki lisans bölümünden</strong> lisans talebinizi iletin. Verileriniz yalnızca cihazınızda saklanır.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Sekme 2: Masaüstü (Windows) Kurulum İçeriği -->
-            <div id="tab-panel-desktop" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-[#0F172A] text-[#10B981] font-display font-extrabold text-sm flex items-center justify-center mb-4">1</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Kurulum Paketini İndirin</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        <strong>"Masaüstü İçin Doğrudan İndir"</strong> butonuna tıklayın. Google Drive dosya boyutundan dolayı virüs taraması ekranı açarsa <em>"Yine de indir"</em> butonuna tıklayarak dosyayı indirin.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-6 border border-amber-200/90 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-amber-500 text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">2</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">SmartScreen Uyarısını Geçin</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Ücretli sertifika alınmadığı için Windows <em>"Windows bilgisayarınızı korudu"</em> uyarısı gösterebilir. Penceredeki <strong>"Ek bilgi"</strong> bağlantısına tıklayıp <strong>"Yine de çalıştır"</strong> butonuna basın.
-                    </p>
-                </div>
-
-                <div class="bg-emerald-50/75 rounded-2xl p-6 border border-emerald-200 shadow-2xs">
-                    <div class="w-9 h-9 rounded-full bg-[#10B981] text-[#0F172A] font-display font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-                    <h3 class="font-display font-bold text-base text-[#0F172A] mb-2">Lisans Talebini Program İçinden Yapın</h3>
-                    <p class="text-slate-700 text-sm leading-relaxed">
-                        Web sitesi üzerinden lisans başvurusu yapılmaz. Programı açtıktan sonra <strong>yalnızca program içindeki lisans menüsünden</strong> lisans talebinizi gönderin. Tüm kayıtlarınız bilgisayarınızda güvende tutulur.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. Sıkça Sorulan Sorular (#sss) - 5 Temel Soru -->
-    <section id="sss" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#0F172A] bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full">
-                    Sıkça Sorulan Sorular
-                </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] mt-4">
-                    Merak Edilenler
-                </h2>
-            </div>
-
-            <div class="space-y-4" id="faq-container">
-                <!-- Soru 1: Lisans nasıl alınır? -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
-                    <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="true">
-                        <span>Bu sayfada neden lisans talep formu yok, lisans nasıl talep edilir?</span>
-                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#10B981] rotate-180 transition-transform duration-200 shrink-0 ml-4"></i>
-                    </button>
-                    <div class="faq-panel px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Bu web sayfasında lisans talebi bulunmamaktadır; lisans talepleri <strong>yalnızca Android uygulaması ve Masaüstü programı içinden</strong> yapılır. İndirdiğiniz uygulamayı veya masaüstü programını açıp içerideki lisans bölümünden talebinizi oluşturabilirsiniz.
-                    </div>
-                </div>
-
-                <!-- Soru 2: Neden güvenlik uyarısı veriyor? -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
-                    <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="false">
-                        <span>Kurulum sırasında neden güvenlik uyarısı veriyor?</span>
-                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4"></i>
-                    </button>
-                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Windows SmartScreen (<em>"Windows bilgisayarınızı korudu"</em>) ve Android (<em>"Bilinmeyen kaynak / Play Protect"</em>) uyarıları, geliştirici tarafından <strong>henüz ücretli dijital kod imzalama sertifikası alınmamış olmasından</strong> kaynaklanmaktadır. Kurulum dosyaları tamamen temizdir. Windows'ta <strong>"Ek bilgi &gt; Yine de çalıştır"</strong>, Android'de ise <strong>"Yine de yükle"</strong> adımıyla güvenle kurulum yapabilirsiniz.
-                    </div>
-                </div>
-
-                <!-- Soru 3: Verilerim güvende mi? -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
-                    <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="false">
-                        <span>Verilerim güvende mi, buluta veya sunucuya gönderiliyor mu?</span>
-                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4"></i>
-                    </button>
-                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Evet, <strong>veriniz sadece sizde ve veriniz güvende</strong>. Uygulama tamamen çevrimdışı (yerel) olarak çalışır; gelir-gider kayıtlarınız, kasa bakiyeleriniz ve bütçe verileriniz hiçbir bulut hizmetine veya harici sunucuya gönderilmez, yalnızca kendi cihazınızda saklanır.
-                    </div>
-                </div>
-
-                <!-- Soru 4: İndirme linki açılmazsa ne yapmalıyım? -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
-                    <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="false">
-                        <span>İndirme linki açılmazsa veya virüs tarama uyarısı çıkarsa ne yapmalıyım?</span>
-                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4"></i>
-                    </button>
-                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        Google Drive doğrudan indirme bağlantısına tıklandığında dosya boyutundan dolayı <em>"Google bu dosyayı virüslere karşı tarayamıyor"</em> uyarısı gösterebilir; bu durumda ekrandaki <strong>"Yine de indir"</strong> butonuna tıklamanız yeterlidir. Tarayıcı kısıtlaması yaşarsanız karttaki <strong>"Drive'da Görüntüle"</strong> veya <strong>"Bağlantıyı Kopyala"</strong> butonunu kullanarak dosyayı farklı bir sekmede açabilirsiniz.
-                    </div>
-                </div>
-
-                <!-- Soru 5: Android ve Masaüstü sürümleri ücretsiz mi? -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200/90 overflow-hidden">
-                    <button type="button" class="faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left font-display font-bold text-[#0F172A] hover:bg-slate-100/70 transition-colors" aria-expanded="false">
-                        <span>Android ve Masaüstü kurulum dosyalarını nasıl indirebilir ve paylaşabilirim?</span>
-                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4"></i>
-                    </button>
-                    <div class="faq-panel hidden px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5">
-                        İndir bölümündeki <strong>"Android İçin Doğrudan İndir"</strong> veya <strong>"Masaüstü İçin Doğrudan İndir"</strong> butonlarıyla kurulum paketlerini doğrudan indirebilir, <strong>"Bağlantıyı Kopyala"</strong> ile doğrudan indirme linkini kopyalayabilir veya <strong>"Drive'da Aç"</strong> ile Google Drive sayfasını görüntüleyebilirsiniz.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. Sade, Şık Footer -->
-    <footer class="bg-[#090E1A] text-slate-400 py-12 border-t border-slate-800/90">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#10B981] text-[#0F172A] flex items-center justify-center">
-                        <i data-lucide="wallet" class="w-5 h-5 stroke-[2.4]"></i>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-white text-base block leading-none">Kişisel Muhasebecim</span>
-                        <span class="text-xs text-slate-400">Veriniz Sadece Sizde & Güvende</span>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-medium">
-                    <a href="#indir" class="hover:text-[#10B981] transition-colors">İndir</a>
-                    <a href="#ozellikler" class="hover:text-[#10B981] transition-colors">Özellikler</a>
-                    <a href="#kurulum" class="hover:text-[#10B981] transition-colors">Kurulum</a>
-                    <a href="#sss" class="hover:text-[#10B981] transition-colors">SSS</a>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
-                <p>&copy; 2026 Kişisel Muhasebecim. Tüm hakları saklıdır.</p>
-                <p>Tamamen yerel, çevrimdışı kişisel finans ve ön muhasebe uygulaması.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bildirim (Toast) Kutusu -->
-    <div id="toast-notification"
-         role="status"
-         aria-live="polite"
-         class="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="bg-[#0F172A] text-white border border-slate-700 rounded-2xl p-4 shadow-2xl flex items-start gap-3.5">
-            <div id="toast-icon-wrap" class="w-9 h-9 rounded-xl bg-[#10B981]/20 text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="download-cloud" class="w-5 h-5"></i>
-            </div>
-            <div class="flex-1 min-w-0">
-                <h4 id="toast-title" class="font-display font-bold text-sm text-white mb-0.5">Bildirim</h4>
-                <p id="toast-message" class="text-xs text-slate-300 leading-relaxed"></p>
-            </div>
-            <button type="button" onclick="hideToast()" aria-label="Bildirimi Kapat" class="text-slate-400 hover:text-white p-1">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- JavaScript Etkileşimleri -->
-    <script>
-        // Lucide ikonlarını başlat
-        lucide.createIcons();
-
-        // Mobil menü aç/kapat
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-nav-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-        }
-
-        // Hero önizleme kartı dönem değiştirici
-        const periodBtn = document.getElementById('toggle-preview-period');
-        const balanceEl = document.getElementById('preview-balance');
-        const incomeEl = document.getElementById('preview-income');
-        const expenseEl = document.getElementById('preview-expense');
-        let isYearly = false;
-
-        if (periodBtn) {
-            periodBtn.addEventListener('click', () => {
-                isYearly = !isYearly;
-                if (isYearly) {
-                    periodBtn.textContent = 'Bu Yıl ▾';
-                    balanceEl.textContent = '₺348.200,00';
-                    incomeEl.textContent = '+₺520.800,00';
-                    expenseEl.textContent = '-₺172.600,00';
-                } else {
-                    periodBtn.textContent = 'Bu Ay ▾';
-                    balanceEl.textContent = '₺54.850,00';
-                    incomeEl.textContent = '+₺72.400,00';
-                    expenseEl.textContent = '-₺17.550,00';
-                }
-            });
-        }
-
-        // Toast Bildirim Yönetimi
-        let toastTimer = null;
-
-        function showToast(title, message, type = 'download') {
-            const toast = document.getElementById('toast-notification');
-            const toastTitle = document.getElementById('toast-title');
-            const toastMessage = document.getElementById('toast-message');
-            const toastIconWrap = document.getElementById('toast-icon-wrap');
-
-            toastTitle.textContent = title;
-            toastMessage.textContent = message;
-
-            if (type === 'copy') {
-                toastIconWrap.className = 'w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5';
-                toastIconWrap.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
-            } else {
-                toastIconWrap.className = 'w-9 h-9 rounded-xl bg-[#10B981]/20 text-[#10B981] flex items-center justify-center shrink-0 mt-0.5';
-                toastIconWrap.innerHTML = '<i data-lucide="download-cloud" class="w-5 h-5"></i>';
-            }
-            lucide.createIcons();
-
-            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(hideToast, 8000);
-        }
-
-        function hideToast() {
-            const toast = document.getElementById('toast-notification');
-            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-            toast.classList.remove('translate-y-0', 'opacity-100');
-        }
-
-        // Doğrudan İndirme Başlatıcı ve Google Drive Hatırlatıcısı
-        function handleDirectDownload(event, platformName, url) {
-            event.preventDefault();
-            showToast(
-                `${platformName} İndiriliyor`,
-                'İndirme başlatıldı. Google Drive virüs taraması / büyük dosya uyarısı çıkarsa "Yine de indir" (Download anyway) butonuna tıklayın.',
-                'download'
-            );
-            window.location.href = url;
-        }
-
-        // Bağlantıyı Panoya Kopyalama (execCommand ile güvenli yöntem)
-        function copyToClipboard(label, text) {
-            try {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                tempInput.setAttribute('readonly', '');
-                tempInput.style.position = 'fixed';
-                tempInput.style.opacity = '0';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                tempInput.setSelectionRange(0, 99999);
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-
-                showToast(
-                    'Bağlantı Kopyalandı',
-                    `${label} panoya kopyalandı. İstediğiniz tarayıcıya yapıştırıp açabilirsiniz.`,
-                    'copy'
-                );
-            } catch (err) {
-                showToast(
-                    'Kopyalama Bilgisi',
-                    'Bağlantı kopyalanamadı. "Drive\'da Görüntüle" butonunu kullanarak dosyaya doğrudan erişebilirsiniz.',
-                    'copy'
-                );
-            }
-        }
-
-        // Kurulum Rehberi Sekme Değiştirici
-        function switchInstallTab(platform) {
-            const btnAndroid = document.getElementById('tab-btn-android');
-            const btnDesktop = document.getElementById('tab-btn-desktop');
-            const panelAndroid = document.getElementById('tab-panel-android');
-            const panelDesktop = document.getElementById('tab-panel-desktop');
-
-            if (platform === 'android') {
-                btnAndroid.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm bg-[#10B981] text-[#0F172A] shadow-xs transition-all';
-                btnAndroid.setAttribute('aria-selected', 'true');
-
-                btnDesktop.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm text-slate-600 hover:text-[#0F172A] transition-all';
-                btnDesktop.setAttribute('aria-selected', 'false');
-
-                panelAndroid.classList.remove('hidden');
-                panelAndroid.classList.add('grid');
-                panelDesktop.classList.add('hidden');
-                panelDesktop.classList.remove('grid');
-            } else {
-                btnDesktop.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm bg-[#0F172A] text-white shadow-xs transition-all';
-                btnDesktop.setAttribute('aria-selected', 'true');
-
-                btnAndroid.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-display font-bold text-sm text-slate-600 hover:text-[#0F172A] transition-all';
-                btnAndroid.setAttribute('aria-selected', 'false');
-
-                panelDesktop.classList.remove('hidden');
-                panelDesktop.classList.add('grid');
-                panelAndroid.classList.add('hidden');
-                panelAndroid.classList.remove('grid');
-            }
-        }
-
-        // Sıkça Sorulan Sorular (Akordeon)
-        document.querySelectorAll('.faq-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-                const panel = btn.nextElementSibling;
-                const chevron = btn.querySelector('.faq-chevron');
-
-                // Tüm panelleri kapat
-                document.querySelectorAll('.faq-btn').forEach(otherBtn => {
-                    otherBtn.setAttribute('aria-expanded', 'false');
-                    otherBtn.nextElementSibling.classList.add('hidden');
-                    const otherChevron = otherBtn.querySelector('.faq-chevron');
-                    if (otherChevron) {
-                        otherChevron.classList.remove('rotate-180', 'text-[#10B981]');
-                        otherChevron.classList.add('text-slate-400');
-                    }
-                });
-
-                // Tıklanan kapalıysa aç
-                if (!isExpanded) {
-                    btn.setAttribute('aria-expanded', 'true');
-                    panel.classList.remove('hidden');
-                    if (chevron) {
-                        chevron.classList.add('rotate-180', 'text-[#10B981]');
-                        chevron.classList.remove('text-slate-400');
-                    }
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+            <div class="flex items-center gap-2">
+              <a
+                href="https://drive.google.com/file/d/1QURRb4twU1IKkgdYBgU_YzD51Mu0ksav/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate
